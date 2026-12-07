@@ -4,63 +4,63 @@ const DESC = 'Bring the past into the future with a bold look inspired by the DN
 const products = [
   { 
     id: 1, 
-    name: 'Summer Cloths',  
-    price: 130, 
-    rating: 3.5, 
+    name: 'Paperclip Chain Leaf Tassel Y-Necklace',  
+    price: 599, 
+    rating: 4.5, 
     description: DESC, 
     sizes: ['S', 'M', 'L', 'XL', '2XL'], 
     colors: ['#c0262d', '#ffffff', '#2f8f9d'], 
-    imageUrl: 'https://i.postimg.cc/g2qtNGc2/0bcbd1d1-bf15-40e9-92db-efed065d0190.jpg' 
+    imageUrl: 'https://i.postimg.cc/prkZNd3H/Messenger-creation-A58C3829-834A-4CAF-B554-20BD7C66EB36.jpg' 
   },
   { 
     id: 2, 
-    name: 'Winter Cloths',  
-    price: 220, 
-    rating: 4.5, 
+    name: 'Tri colour floral blossom',  
+    price: 990, 
+    rating: 4.7, 
     description: DESC, 
     sizes: ['S', 'M', 'L', 'XL', '2XL'], 
     colors: ['#1c1c1c', '#e7e2d6', '#a8431f'], 
-    imageUrl: 'https://i.postimg.cc/QtPWDrtr/bf1fc865-aa3b-4f11-9b0d-d18c0a93bd7b.jpg' 
+    imageUrl: 'https://i.postimg.cc/NFb4h0Zw/Messenger-creation-EDBF14F2-B2AD-4E28-8435-553977B8BFD8.jpg' 
   },
   { 
     id: 3, 
-    name: 'Modern Shorts',  
-    price: 170, 
-    rating: 4.5, 
+    name: 'Clover Link floral chain',  
+    price: 820, 
+    rating: 4.6, 
     description: DESC, 
     sizes: ['S', 'M', 'L', 'XL'],        
     colors: ['#2457c5', '#f2c9a0', '#1c1c1c'], 
-    imageUrl: 'https://i.postimg.cc/Gm1G9rjH/c598c088-ad91-4c60-a390-3d3f72348343.jpg' 
+    imageUrl: 'https://i.postimg.cc/3N9BMwzQ/Messenger-creation-27928EF5-B118-4DFE-A21E-3FAE7CDD36E7.jpg' 
   },
   { 
     id: 4, 
-    name: 'Woolan Fashion', 
-    price: 178, 
+    name: 'Pearl necklace', 
+    price: 880, 
     rating: 4.5, 
     description: DESC, 
     sizes: ['S', 'M', 'L', 'XL', '2XL'], 
     colors: ['#c0262d', '#ffffff', '#2f8f9d'], 
-    imageUrl: 'https://i.postimg.cc/yNjFw5cJ/04942586-2be4-400e-8e60-fa7f77a95230.jpg' 
+    imageUrl: 'https://i.postimg.cc/fy5K4b1s/Messenger-creation-42E5D6A6-672A-464D-AC10-79D68A7AFE05.jpg' 
   },
   { 
     id: 5, 
-    name: 'Jogger Outfit',  
-    price: 248, 
+    name: 'Cute floral Y tassel',  
+    price: 650, 
     rating: 4.5, 
     description: DESC, 
     sizes: ['M', 'L', 'XL', '2XL'],      
     colors: ['#8d97a3', '#1c1c1c', '#2e8b6f'], 
-    imageUrl: 'https://i.postimg.cc/ncX0qH7k/49ada76b-dd15-4299-b736-264ed2707b12.jpg' 
+    imageUrl: 'https://i.postimg.cc/Qd6dBrZF/Messenger-creation-A2E96567-9B0B-42D2-8F5A-61387E6910A4.jpg' 
   },
   { 
     id: 6, 
-    name: 'Street Style',   
-    price: 195, 
-    rating: 4.8, 
+    name: 'Gold copy necklace',   
+    price: 599, 
+    rating: 4.3, 
     description: DESC, 
     sizes: ['S', 'M', 'L', 'XL'],        
     colors: ['#1c1c1c', '#333333', '#8d97a3'], 
-    imageUrl: 'https://i.postimg.cc/QNQXh3Vz/28fad911-46db-4e7d-b958-617aee0becd1.jpg' 
+    imageUrl: 'https://i.postimg.cc/bvWYTHJn/Gold-necklace-on-silk-backdrop-718c2f69-2K.jpg' 
   },
 ];
 
