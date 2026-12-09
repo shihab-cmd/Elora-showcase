@@ -1,66 +1,66 @@
 /* ---------- Data ---------- */
 const DESC = 'Bring the past into the future with a bold look inspired by the DNA of an iconic street silhouette. Brand-new cushioning underfoot adds unparalleled comfort.';
 
+const COLOR_OPTIONS = [
+  { label: 'Golden', value: '#d4af37' },
+  { label: 'Silver', value: '#c0c0c0' },
+  { label: 'Metal',  value: '#6e7378' },
+];
+
 const products = [
-  { 
-    id: 1, 
-    name: 'Paperclip Chain Leaf Tassel Y-Necklace',  
-    price: 599, 
-    rating: 4.5, 
-    description: DESC, 
-    sizes: ['S', 'M', 'L', 'XL', '2XL'], 
-    colors: ['#c0262d', '#ffffff', '#2f8f9d'], 
-    imageUrl: 'https://i.postimg.cc/prkZNd3H/Messenger-creation-A58C3829-834A-4CAF-B554-20BD7C66EB36.jpg' 
+  {
+    id: 1,
+    name: 'Paperclip Chain Leaf Tassel Y-Necklace',
+    price: 599,
+    rating: 4.5,
+    description: DESC,
+    colors: COLOR_OPTIONS,
+    imageUrl: 'https://i.postimg.cc/prkZNd3H/Messenger-creation-A58C3829-834A-4CAF-B554-20BD7C66EB36.jpg'
   },
-  { 
-    id: 2, 
-    name: 'Tri colour floral blossom',  
-    price: 990, 
-    rating: 4.7, 
-    description: DESC, 
-    sizes: ['S', 'M', 'L', 'XL', '2XL'], 
-    colors: ['#1c1c1c', '#e7e2d6', '#a8431f'], 
-    imageUrl: 'https://i.postimg.cc/NFb4h0Zw/Messenger-creation-EDBF14F2-B2AD-4E28-8435-553977B8BFD8.jpg' 
+  {
+    id: 2,
+    name: 'Tri colour floral blossom',
+    price: 990,
+    rating: 4.7,
+    description: DESC,
+    colors: COLOR_OPTIONS,
+    imageUrl: 'https://i.postimg.cc/NFb4h0Zw/Messenger-creation-EDBF14F2-B2AD-4E28-8435-553977B8BFD8.jpg'
   },
-  { 
-    id: 3, 
-    name: 'Clover Link floral chain',  
-    price: 820, 
-    rating: 4.6, 
-    description: DESC, 
-    sizes: ['S', 'M', 'L', 'XL'],        
-    colors: ['#2457c5', '#f2c9a0', '#1c1c1c'], 
-    imageUrl: 'https://i.postimg.cc/3N9BMwzQ/Messenger-creation-27928EF5-B118-4DFE-A21E-3FAE7CDD36E7.jpg' 
+  {
+    id: 3,
+    name: 'Clover Link floral chain',
+    price: 820,
+    rating: 4.6,
+    description: DESC,
+    colors: COLOR_OPTIONS,
+    imageUrl: 'https://i.postimg.cc/3N9BMwzQ/Messenger-creation-27928EF5-B118-4DFE-A21E-3FAE7CDD36E7.jpg'
   },
-  { 
-    id: 4, 
-    name: 'Pearl necklace', 
-    price: 880, 
-    rating: 4.5, 
-    description: DESC, 
-    sizes: ['S', 'M', 'L', 'XL', '2XL'], 
-    colors: ['#c0262d', '#ffffff', '#2f8f9d'], 
-    imageUrl: 'https://i.postimg.cc/fy5K4b1s/Messenger-creation-42E5D6A6-672A-464D-AC10-79D68A7AFE05.jpg' 
+  {
+    id: 4,
+    name: 'Pearl necklace',
+    price: 880,
+    rating: 4.5,
+    description: DESC,
+    colors: COLOR_OPTIONS,
+    imageUrl: 'https://i.postimg.cc/fy5K4b1s/Messenger-creation-42E5D6A6-672A-464D-AC10-79D68A7AFE05.jpg'
   },
-  { 
-    id: 5, 
-    name: 'Cute floral Y tassel',  
-    price: 650, 
-    rating: 4.5, 
-    description: DESC, 
-    sizes: ['M', 'L', 'XL', '2XL'],      
-    colors: ['#8d97a3', '#1c1c1c', '#2e8b6f'], 
-    imageUrl: 'https://i.postimg.cc/Qd6dBrZF/Messenger-creation-A2E96567-9B0B-42D2-8F5A-61387E6910A4.jpg' 
+  {
+    id: 5,
+    name: 'Cute floral Y tassel',
+    price: 650,
+    rating: 4.5,
+    description: DESC,
+    colors: COLOR_OPTIONS,
+    imageUrl: 'https://i.postimg.cc/Qd6dBrZF/Messenger-creation-A2E96567-9B0B-42D2-8F5A-61387E6910A4.jpg'
   },
-  { 
-    id: 6, 
-    name: 'Gold copy necklace',   
-    price: 599, 
-    rating: 4.3, 
-    description: DESC, 
-    sizes: ['S', 'M', 'L', 'XL'],        
-    colors: ['#1c1c1c', '#333333', '#8d97a3'], 
-    imageUrl: 'https://i.postimg.cc/bvWYTHJn/Gold-necklace-on-silk-backdrop-718c2f69-2K.jpg' 
+  {
+    id: 6,
+    name: 'Gold copy necklace',
+    price: 599,
+    rating: 4.3,
+    description: DESC,
+    colors: COLOR_OPTIONS,
+    imageUrl: 'https://i.postimg.cc/bvWYTHJn/Gold-necklace-on-silk-backdrop-718c2f69-2K.jpg'
   },
 ];
 
@@ -71,7 +71,7 @@ const deck = $('#deck');
 let view = 'hero';
 let prevView = 'hero';
 let current = null;
-let selection = { size: null, color: null };
+let selection = { color: null };
 let cart = [];
 let uid = 0;
 let section = 'home';
@@ -79,10 +79,10 @@ let locked = false;
 
 /* ---------- Render cards ---------- */
 deck.innerHTML = products.map((p) => `
-  <div class="card" tabindex="0" role="button" aria-label="${p.name}, $${p.price}" data-id="${p.id}">
+  <div class="card" tabindex="0" role="button" aria-label="${p.name}, ৳${p.price}" data-id="${p.id}">
     <div class="photo"><img src="${p.imageUrl}" alt="${p.name}" loading="lazy" draggable="false" onerror="this.style.display='none'"></div>
     <div class="meta">
-      <div class="row"><span>${p.name}</span><b>$${p.price}</b></div>
+      <div class="row"><span>${p.name}</span><b>৳${p.price}</b></div>
       <div class="rate"><i>&#9733;</i> (${p.rating})</div>
     </div>
   </div>`).join('');
@@ -119,33 +119,19 @@ function pop(el) {
 
 function fillDetail(p) {
   $('#d-name').textContent = p.name;
-  $('#d-price').textContent = `$${p.price.toFixed(2)}`;
+  $('#d-price').textContent = `৳${p.price.toFixed(2)}`;
   $('#d-desc').textContent = p.description;
-  selection = { size: p.sizes[0], color: p.colors[1] ?? p.colors[0] };
+  selection = { color: p.colors[0] };
 
-  const sizes = $('#d-sizes');
-  sizes.innerHTML = p.sizes.map((s) =>
-    `<button class="size${s === selection.size ? ' active' : ''}" data-size="${s}" aria-pressed="${s === selection.size}">${s}</button>`).join('');
   const colors = $('#d-colors');
   colors.innerHTML = p.colors.map((c) =>
-    `<button class="swatch${c === selection.color ? ' active' : ''}" style="--c:${c}" data-color="${c}" aria-label="Color ${c}" aria-pressed="${c === selection.color}"></button>`).join('');
+    `<button class="swatch${c.value === selection.color.value ? ' active' : ''}" style="--c:${c.value}" data-color="${c.value}" data-label="${c.label}" aria-label="Color ${c.label}" title="${c.label}" aria-pressed="${c.value === selection.color.value}"></button>`).join('');
 }
-
-$('#d-sizes').addEventListener('click', (e) => {
-  const b = e.target.closest('.size');
-  if (!b) return;
-  selection.size = b.dataset.size;
-  $('#d-sizes').querySelectorAll('.size').forEach((x) => {
-    x.classList.toggle('active', x === b);
-    x.setAttribute('aria-pressed', x === b);
-  });
-  pop(b);
-});
 
 $('#d-colors').addEventListener('click', (e) => {
   const b = e.target.closest('.swatch');
   if (!b) return;
-  selection.color = b.dataset.color;
+  selection.color = { label: b.dataset.label, value: b.dataset.color };
   $('#d-colors').querySelectorAll('.swatch').forEach((x) => {
     x.classList.toggle('active', x === b);
     x.setAttribute('aria-pressed', x === b);
@@ -196,11 +182,11 @@ function updateCart() {
   badge.classList.toggle('empty', cart.length === 0);
   cartEmpty.hidden = cart.length > 0;
   checkoutBtn.disabled = cart.length === 0;
-  cartTotal.textContent = `$${cart.reduce((sum, i) => sum + i.price, 0).toFixed(2)}`;
+  cartTotal.textContent = `৳${cart.reduce((sum, i) => sum + i.price, 0).toFixed(2)}`;
 }
 
 function addToCart(p, sel) {
-  const item = { uid: ++uid, name: p.name, price: p.price, image: p.imageUrl, size: sel.size, color: sel.color };
+  const item = { uid: ++uid, name: p.name, price: p.price, image: p.imageUrl, color: sel.color };
   cart.push(item);
 
   const row = document.createElement('li');
@@ -210,8 +196,8 @@ function addToCart(p, sel) {
     <img src="${item.image}" alt="" onerror="this.style.visibility='hidden'">
     <div>
       <p class="ci-name">${item.name}</p>
-      <p class="ci-meta">Size ${item.size} <span class="ci-dot" style="--c:${item.color}"></span></p>
-      <p class="ci-price">$${item.price.toFixed(2)}</p>
+      <p class="ci-meta">${item.color.label} <span class="ci-dot" style="--c:${item.color.value}"></span></p>
+      <p class="ci-price">৳${item.price.toFixed(2)}</p>
     </div>
     <button class="ci-remove" aria-label="Remove ${item.name}">&times;</button>`;
   cartList.appendChild(row);
@@ -220,7 +206,7 @@ function addToCart(p, sel) {
   badge.classList.remove('bump');
   void badge.offsetWidth;
   badge.classList.add('bump');
-  toast(`Added ${item.name} (${item.size}) to cart`);
+  toast(`Added ${item.name} (${item.color.label}) to cart`);
 }
 
 cartBtn.addEventListener('click', openCart);
@@ -259,9 +245,8 @@ $('#btn-order').addEventListener('click', () => {
   const message = `Hi! I want to order:
 
 *Product:* ${current.name}
-*Price:* $${current.price}
-*Size:* ${selection.size}
-*Color:* ${selection.color}
+*Price:* ৳${current.price}
+*Color:* ${selection.color.label}
 
 Please confirm availability. Thank you!`;
 
