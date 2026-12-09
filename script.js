@@ -1,10 +1,19 @@
 /* ---------- Data ---------- */
-const DESC = 'Bring the past into the future with a bold look inspired by the DNA of an iconic street silhouette. Brand-new cushioning underfoot adds unparalleled comfort.';
+const DESC = 'Lightweight, anti-tarnish finish crafted for effortless everyday elegance, party wear, and burka styling. Affordable luxury with Cash on Delivery across Bangladesh.';
 
 const COLOR_OPTIONS = [
-  { label: 'Golden', value: '#d4af37' },
-  { label: 'Silver', value: '#c0c0c0' },
-  { label: 'Metal',  value: '#6e7378' },
+  {
+    label: 'Golden',
+    value: 'linear-gradient(135deg, #fff1a8 0%, #e5b84b 42%, #b5831d 75%, #f5d67b 100%)',
+  },
+  {
+    label: 'Silver',
+    value: 'linear-gradient(135deg, #ffffff 0%, #e2e5e9 42%, #a6acb3 78%, #eef1f5 100%)',
+  },
+  {
+    label: 'Metallic',
+    value: 'linear-gradient(135deg, #d7dde3 0%, #8f969e 42%, #4a5058 78%, #b9c0c7 100%)',
+  },
 ];
 
 const products = [
@@ -64,6 +73,10 @@ const products = [
   },
 ];
 
+/* ---------- Helpers ---------- */
+const formatPrice = (amount, decimals = false) =>
+  `<span class="tk">৳</span>${decimals ? amount.toFixed(2) : amount}`;
+
 /* ---------- State ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const wrap = $('#app-wrapper');
@@ -82,7 +95,7 @@ deck.innerHTML = products.map((p) => `
   <div class="card" tabindex="0" role="button" aria-label="${p.name}, ৳${p.price}" data-id="${p.id}">
     <div class="photo"><img src="${p.imageUrl}" alt="${p.name}" loading="lazy" draggable="false" onerror="this.style.display='none'"></div>
     <div class="meta">
-      <div class="row"><span>${p.name}</span><b>৳${p.price}</b></div>
+      <div class="row"><span>${p.name}</span><b>${formatPrice(p.price)}</b></div>
       <div class="rate"><i>&#9733;</i> (${p.rating})</div>
     </div>
   </div>`).join('');
@@ -113,25 +126,27 @@ function go(next) {
 /* ---------- Detail panel ---------- */
 function pop(el) {
   el.classList.remove('pop');
-  void el.offsetWidth; // restart animation
+  void el.offsetWidth;
   el.classList.add('pop');
 }
 
 function fillDetail(p) {
   $('#d-name').textContent = p.name;
-  $('#d-price').textContent = `৳${p.price.toFixed(2)}`;
+  $('#d-price').innerHTML = formatPrice(p.price, true);
   $('#d-desc').textContent = p.description;
   selection = { color: p.colors[0] };
+  $('#d-color-name').textContent = selection.color.label;
 
   const colors = $('#d-colors');
   colors.innerHTML = p.colors.map((c) =>
-    `<button class="swatch${c.value === selection.color.value ? ' active' : ''}" style="--c:${c.value}" data-color="${c.value}" data-label="${c.label}" aria-label="Color ${c.label}" title="${c.label}" aria-pressed="${c.value === selection.color.value}"></button>`).join('');
+    `<button class="swatch${c.label === selection.color.label ? ' active' : ''}" style="--c:${c.value}" data-color="${c.value}" data-label="${c.label}" aria-label="Finish ${c.label}" title="${c.label}" aria-pressed="${c.label === selection.color.label}"></button>`).join('');
 }
 
 $('#d-colors').addEventListener('click', (e) => {
   const b = e.target.closest('.swatch');
   if (!b) return;
   selection.color = { label: b.dataset.label, value: b.dataset.color };
+  $('#d-color-name').textContent = selection.color.label;
   $('#d-colors').querySelectorAll('.swatch').forEach((x) => {
     x.classList.toggle('active', x === b);
     x.setAttribute('aria-pressed', x === b);
@@ -182,7 +197,8 @@ function updateCart() {
   badge.classList.toggle('empty', cart.length === 0);
   cartEmpty.hidden = cart.length > 0;
   checkoutBtn.disabled = cart.length === 0;
-  cartTotal.textContent = `৳${cart.reduce((sum, i) => sum + i.price, 0).toFixed(2)}`;
+  const total = cart.reduce((sum, i) => sum + i.price, 0);
+  cartTotal.innerHTML = formatPrice(total, true);
 }
 
 function addToCart(p, sel) {
@@ -197,7 +213,7 @@ function addToCart(p, sel) {
     <div>
       <p class="ci-name">${item.name}</p>
       <p class="ci-meta">${item.color.label} <span class="ci-dot" style="--c:${item.color.value}"></span></p>
-      <p class="ci-price">৳${item.price.toFixed(2)}</p>
+      <p class="ci-price">${formatPrice(item.price, true)}</p>
     </div>
     <button class="ci-remove" aria-label="Remove ${item.name}">&times;</button>`;
   cartList.appendChild(row);
@@ -225,7 +241,8 @@ cartList.addEventListener('click', (e) => {
 
 checkoutBtn.addEventListener('click', () => {
   const n = cart.length;
-  toast(`Order placed: ${n} item${n > 1 ? 's' : ''}, ${cartTotal.textContent}`);
+  const total = cart.reduce((sum, i) => sum + i.price, 0).toFixed(2);
+  toast(`Order placed: ${n} item${n > 1 ? 's' : ''}, ৳${total}`);
   cart = [];
   cartList.innerHTML = '';
   updateCart();
@@ -242,11 +259,11 @@ $('#btn-order').addEventListener('click', () => {
 
   const phone = '8801611437458';
 
-  const message = `Hi! I want to order:
+  const message = `Hi ELORA! I want to order:
 
 *Product:* ${current.name}
 *Price:* ৳${current.price}
-*Color:* ${selection.color.label}
+*Finish:* ${selection.color.label}
 
 Please confirm availability. Thank you!`;
 
