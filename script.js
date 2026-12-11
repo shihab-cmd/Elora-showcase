@@ -73,9 +73,44 @@ const products = [
   },
 ];
 
-/* ---------- Helpers ---------- */
+const ABOUT_IMAGES = [
+  'https://i.postimg.cc/mDVZ28kn/774c9113-1533-43b5-9e4d-d5fe318f9bd3.jpg',
+  'https://i.postimg.cc/xC6v7r26/139f95fe-f0a4-4a0c-9773-e3dc9b7c1453.jpg',
+  'https://i.postimg.cc/bJy03yK2/1796913168223.jpg',
+  'https://i.postimg.cc/HkMtLPwT/1796912954360(1).jpg',
+];
+
+/* ---------- Helpers & Image Retry ---------- */
 const formatPrice = (amount, decimals = false) =>
   `<span class="tk">৳</span>${decimals ? amount.toFixed(2) : amount}`;
+
+function handleImgError(img) {
+  const maxRetries = 3;
+  const attempts = Number(img.dataset.retries || 0);
+  const baseSrc = img.dataset.src || img.src.split('?')[0];
+  img.dataset.src = baseSrc;
+
+  if (attempts < maxRetries) {
+    img.dataset.retries = String(attempts + 1);
+    const delay = 900 * (attempts + 1);
+    setTimeout(() => {
+      const sep = baseSrc.includes('?') ? '&' : '?';
+      img.src = `${baseSrc}${sep}retry=${attempts + 1}&t=${Date.now()}`;
+    }, delay);
+  }
+}
+
+window.handleImgError = handleImgError;
+
+function preloadAllImages() {
+  const urls = [...new Set([...products.map((p) => p.imageUrl), ...ABOUT_IMAGES])];
+  urls.forEach((url, idx) => {
+    setTimeout(() => {
+      const pre = new Image();
+      pre.src = url;
+    }, idx * 140);
+  });
+}
 
 /* ---------- State ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -93,12 +128,20 @@ let locked = false;
 /* ---------- Render cards ---------- */
 deck.innerHTML = products.map((p) => `
   <div class="card" tabindex="0" role="button" aria-label="${p.name}, ৳${p.price}" data-id="${p.id}">
-    <div class="photo"><img src="${p.imageUrl}" alt="${p.name}" loading="lazy" draggable="false" onerror="this.style.display='none'"></div>
+    <div class="photo"><img src="${p.imageUrl}" data-src="${p.imageUrl}" alt="${p.name}" draggable="false" onerror="handleImgError(this)"></div>
     <div class="meta">
       <div class="row"><span>${p.name}</span><b>${formatPrice(p.price)}</b></div>
       <div class="rate"><i>&#9733;</i> (${p.rating})</div>
     </div>
   </div>`).join('');
+
+document.querySelectorAll('.about-photo img').forEach((img) => {
+  img.removeAttribute('loading');
+  img.dataset.src = img.src;
+  img.setAttribute('onerror', 'handleImgError(this)');
+});
+
+preloadAllImages();
 
 /* ---------- View switching ---------- */
 function setView(next, product) {
@@ -209,7 +252,7 @@ function addToCart(p, sel) {
   row.className = 'cart-item';
   row.dataset.uid = item.uid;
   row.innerHTML = `
-    <img src="${item.image}" alt="" onerror="this.style.visibility='hidden'">
+    <img src="${item.image}" data-src="${item.image}" alt="" onerror="handleImgError(this)">
     <div>
       <p class="ci-name">${item.name}</p>
       <p class="ci-meta">${item.color.label} <span class="ci-dot" style="--c:${item.color.value}"></span></p>
